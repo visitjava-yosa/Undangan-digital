@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Undangan Jawa Premium</title>
+
+<style>
+body{
+ margin:0;
+ font-family: Arial;
+ color:white;
+ text-align:center;
+ overflow-x:hidden;
+ background:#1a0f0a;
+}
+
+/* 🎥 BATIK ANIMASI BACKGROUND */
+body::before{
+ content:"";
+ position:fixed;
+ width:100%;
+ height:100%;
+ background:url("https://i.ibb.co/6b6hZbB/batik-pattern.jpg");
+ opacity:0.08;
+ animation: move 20s linear infinite;
+ z-index:-1;
+}
+
+@keyframes move{
+ 0%{background-position:0 0;}
+ 100%{background-position:1000px 1000px;}
+}
+
+.card{
+ max-width:520px;
+ margin:40px auto;
+ padding:25px;
+ background:rgba(0,0,0,0.6);
+ border:2px solid #d4af37;
+ border-radius:20px;
+ backdrop-filter:blur(10px);
+}
+
+h1{
+ color:#d4af37;
+}
+
+input{
+ padding:10px;
+ border-radius:10px;
+ border:none;
+ width:80%;
+ margin-top:5px;
+}
+
+button{
+ padding:12px 18px;
+ border:none;
+ border-radius:10px;
+ background:#d4af37;
+ cursor:pointer;
+ margin-top:10px;
+}
+
+/* ⏳ COUNTDOWN */
+.countdown{
+ font-size:18px;
+ margin:10px 0;
+ color:#ffd700;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 GAMELAN MUSIC -->
+<audio id="music" autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2023/03/07/audio_8c3f8a.mp3?filename=traditional-gamelan-145148.mp3">
+</audio>
+
+<div class="card">
+
+<h1>🌺 UNDANGAN PERNIKAHAN JAWA 🌺</h1>
+
+<p><b>[Nama Pria]</b> & <b>[Nama Wanita]</b></p>
+
+<p>📍 [Lokasi]</p>
+
+<!-- ⏳ COUNTDOWN -->
+<div class="countdown" id="countdown"></div>
+
+<!-- RSVP -->
+<h3>💌 RSVP Tamu</h3>
+<input id="nama" placeholder="Nama Kamu">
+<br>
+<button onclick="rsvp()">Kirim Kehadiran</button>
+
+<p id="hasil"></p>
+
+<br>
+
+<a href="https://wa.me/628XXXXXXXXX">
+💬 Konfirmasi WA
+</a>
+
+</div>
+
+<script>
+
+/* ⏳ COUNTDOWN */
+let eventDate = new Date("2026-12-31").getTime();
+
+setInterval(function(){
+ let now = new Date().getTime();
+ let distance = eventDate - now;
+
+ let days = Math.floor(distance / (1000*60*60*24));
+
+ document.getElementById("countdown").innerHTML =
+ "⏳ Menuju Hari H: " + days + " Hari Lagi";
+},1000);
+
+/* 💌 RSVP */
+function rsvp(){
+ let nama = document.getElementById("nama").value;
+ document.getElementById("hasil").innerHTML =
+ "Terima kasih " + nama + " sudah mengisi RSVP 💖";
+}
+
+/* 🎵 auto play fallback */
+window.onload = function(){
+ document.getElementById("music").play();
+};
+
+</script>
+
+</body>
+</html>
